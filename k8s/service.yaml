@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: node-js-sample
+  labels:
+    backstage.io/kubernetes-id: node-js-sample
+
+spec:
+  selector:
+    app: node-js-sample
+
+  ports:
+    - port: 80
+      targetPort: 3000
+
+  type: ClusterIP

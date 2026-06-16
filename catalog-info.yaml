@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: node-js-sample
+  description: node js sample
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: github.com?owner=udhayakiran-2609&repo=sairam-node-js-demo
+    backstage.io/kubernetes-id: node-js-sample
+  tags:
+    - nodejs
+    - cloud-run
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/sairam
+  system: default

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: node-js-sample
+
+  labels:
+    backstage.io/kubernetes-id: node-js-sample
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: node-js-sample
+
+  template:
+    metadata:
+      labels:
+        app: node-js-sample
+        backstage.io/kubernetes-id: node-js-sample
+
+    spec:
+      containers:
+        - name: node-js-sample
+
+          image: us-central1-docker.pkg.dev/backstage-prod/apps/node-js-sample:latest
+
+          ports:
+            - containerPort: 3000
+
+          resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
